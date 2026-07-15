@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advokátní kancelář JUDr. Jan Handlíř – Právník Ostrava</title>
+<meta name="description" content="Advokátní kancelář JUDr. Jan Handlíř v Ostravě poskytuje právní služby zejména v oblasti občanského a obchodního práva, dále práva rodinného, pracovního a trestního.">
+<meta name="keywords" content="právník, ostrava, advokát, advokátní kancelář">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#13202f;         /* hluboká inkoustová modř */
+  --ink-2:#1c2e42;
+  --paper:#f7f5f0;       /* teplý papír */
+  --paper-2:#efece4;
+  --brass:#a8863d;       /* decentní mosaz */
+  --brass-soft:#c3a35c;
+  --text:#2b3644;
+  --muted:#5d6b7a;
+  --line:rgba(19,32,47,.14);
+  --radius:10px;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:'Source Sans 3',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.65;font-size:17px}
+img{max-width:100%}
+a{color:var(--ink)}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- Navigace ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(19,32,47,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}
+.brand-mark{font-family:var(--display);font-size:1.7rem;color:var(--brass-soft);line-height:1;flex-shrink:0}
+.brand-name{font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brass-soft)}
+.nav-cta{background:var(--brass);color:#fff!important;padding:9px 18px;border-radius:999px;text-transform:none!important;letter-spacing:0!important;white-space:nowrap}
+.nav-cta:hover{background:var(--brass-soft)}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.nav-toggle span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:transform .25s,opacity .25s}
+.nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.open .nav-toggle span:nth-child(2){opacity:0}
+.nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+  .nav-toggle{display:block}
+  .nav-links{position:absolute;top:68px;left:0;right:0;background:var(--ink);flex-direction:column;gap:0;padding:8px 0 16px;display:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  .nav.open .nav-links{display:flex}
+  .nav-links li{width:100%;text-align:center}
+  .nav-links a{display:block;padding:13px 0}
+  .nav-cta{display:inline-block;margin-top:8px;padding:11px 26px}
+}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);color:#fff;padding:158px 0 96px;position:relative;overflow:hidden}
+.hero::after{content:"§";position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:clamp(300px,42vw,560px);color:rgba(255,255,255,.045);line-height:1;pointer-events:none;user-select:none}
+.hero-inner{position:relative;max-width:760px}
+.eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-soft);font-weight:600;margin-bottom:18px}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,5.5vw,3.9rem);line-height:1.12;margin-bottom:20px}
+.hero p{color:rgba(255,255,255,.8);max-width:620px;font-size:1.06rem;margin-bottom:14px;font-weight:300}
+.hero .note{font-size:.92rem;color:rgba(255,255,255,.55)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:1rem;padding:13px 26px;border-radius:999px;transition:background .2s,color .2s,border-color .2s}
+.btn-gold{background:var(--brass);color:#fff}
+.btn-gold:hover{background:var(--brass-soft)}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:var(--brass-soft);color:var(--brass-soft)}
+.hero-rule{width:64px;height:2px;background:var(--brass);margin-bottom:26px}
+
+/* ---------- Sekce obecně ---------- */
+section{padding:84px 0}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.6rem);color:var(--ink);line-height:1.15;margin:10px 0 14px}
+.sec-head p{color:var(--muted)}
+
+/* ---------- Služby ---------- */
+#sluzby{background:var(--paper)}
+.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+details.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s,border-color .2s}
+details.svc[open]{border-color:var(--brass);box-shadow:0 10px 30px rgba(19,32,47,.08)}
+details.svc summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;align-items:center;gap:14px;font-weight:600;color:var(--ink);font-size:1.04rem}
+details.svc summary::-webkit-details-marker{display:none}
+details.svc summary:hover{color:var(--brass)}
+details.svc summary:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+.svc-ico{flex-shrink:0;font-family:var(--display);color:var(--brass);font-size:1.35rem;width:38px;height:38px;border:1px solid var(--brass);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500}
+.svc-chevron{margin-left:auto;flex-shrink:0;transition:transform .25s;color:var(--muted)}
+details.svc[open] .svc-chevron{transform:rotate(180deg)}
+.svc-body{padding:0 22px 22px 74px;color:var(--muted);font-size:.96rem}
+.svc-body p{margin-bottom:10px}
+.svc-body ul{margin:8px 0 10px 18px}
+.svc-body li{margin-bottom:6px}
+.svc-body .pzn{font-size:.88rem;border-left:3px solid var(--brass);padding-left:12px;color:var(--muted);font-style:italic;margin-top:12px}
+@media(max-width:640px){.svc-body{padding-left:22px}}
+
+/* ---------- Ceník ---------- */
+#cenik{background:var(--ink);color:#fff}
+#cenik .sec-head h2{color:#fff}
+#cenik .sec-head p{color:rgba(255,255,255,.72)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-bottom:36px}
+.price-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:30px 26px}
+.price-card h3{font-family:var(--display);font-size:1.55rem;font-weight:600;color:var(--brass-soft);margin-bottom:12px}
+.price-card p{color:rgba(255,255,255,.78);font-size:.96rem;font-weight:300}
+.price-note{background:rgba(168,134,61,.12);border:1px solid rgba(195,163,92,.35);border-radius:var(--radius);padding:22px 26px;font-size:.95rem;color:rgba(255,255,255,.85)}
+.price-note strong{color:var(--brass-soft)}
+.price-note a{color:var(--brass-soft)}
+
+/* ---------- O mně ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+.timeline{list-style:none;border-left:2px solid var(--line);padding-left:26px}
+.timeline li{position:relative;padding-bottom:26px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--brass)}
+.timeline .when{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.timeline h4{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--ink);margin:3px 0 4px}
+.timeline p{color:var(--muted);font-size:.94rem}
+.client-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
+.client-box h3{font-family:var(--display);font-size:1.5rem;font-weight:600;color:var(--ink);margin-bottom:14px}
+.client-box p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.client-box ul{margin:4px 0 12px 18px;color:var(--muted);font-size:.95rem}
+.client-box li{margin-bottom:8px}
+
+/* ---------- Kontakt ---------- */
+#kontakt{background:var(--paper-2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.contact-list{list-style:none}
+.contact-list li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.contact-list li:last-child{border-bottom:0}
+.contact-label{flex:0 0 110px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.contact-value{font-size:1rem;color:var(--ink)}
+.contact-value a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--brass)}
+.contact-value a:hover{color:var(--brass)}
+.contact-value .big{font-family:var(--display);font-size:1.5rem;font-weight:600;border:0}
+.map-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 10px 30px rgba(19,32,47,.06)}
+.map-card h3{font-family:var(--display);font-size:1.4rem;font-weight:600;color:var(--ink);margin-bottom:10px}
+.map-card p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.map-frame{width:100%;aspect-ratio:16/10;border:0;border-radius:8px;display:block;background:var(--paper-2)}
+
+/* ---------- Patička ---------- */
+footer{background:var(--ink);color:rgba(255,255,255,.55);padding:30px 0;font-size:.88rem}
+.footer-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:rgba(255,255,255,.7)}
+
+@media(max-width:640px){
+  section{padding:64px 0}
+  .hero{padding:130px 0 72px}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- Navigace -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#uvod">
+      <span class="brand-mark">§</span>
+      <span class="brand-name">JUDr. Jan Handlíř</span>
+    </a>
+    <button class="nav-toggle" aria-label="Otevřít menu" aria-expanded="false" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#uvod">Úvod</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#cenik">Ceník</a></li>
+      <li><a href="#o-mne">O mně</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a class="nav-cta" href="tel:+420603700335">603 700 335</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="uvod">
+  <div class="container hero-inner">
+    <span class="eyebrow">Advokátní kancelář · Ostrava</span>
+    <h1>JUDr. Jan Handlíř</h1>
+    <div class="hero-rule"></div>
+    <p>Právní služby založené na profesionalitě, etice, individuálním přístupu, partnerství a diskrétnosti. Zaměřuji se zejména na občanské a obchodní právo, dále na právo rodinné, pracovní a trestní.</p>
+    <p>Poskytuji jak dlouhodobou spolupráci, při níž se rozsah služeb přizpůsobuje vašim potřebám, tak krátkodobou či jednorázovou pomoc v konkrétní věci.</p>
+    <p class="note">Upozornění: kancelář neposkytuje právní služby v oblasti sociálního a důchodového práva ani práva daňového.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="tel:+420603700335">Zavolat: 603 700 335</a>
+      <a class="btn btn-ghost" href="mailto:handlir@pravnikostrava.cz">Napsat e‑mail</a>
+    </div>
+  </div>
+</header>
+
+<!-- Služby -->
+<section id="sluzby">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Právní služby</span>
+      <h2>V čem vám mohu pomoci</h2>
+      <p>Kliknutím na oblast zobrazíte podrobnosti o poskytovaných službách.</p>
+    </div>
+    <div class="services">
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Řešení sporů<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <p>Zastupuji klienty v široké paletě sporů majících původ zejména v soukromém právu (spory ze smluv, o náhradu škody aj.) – a to i ve fázi sporu předcházející, při sepisu a plnění smluv, i po rozhodné skutečnosti.</p>
+          <ul>
+            <li>zastupování v řízení před soudy, rozhodci, rozhodčími soudy a dalšími institucemi (např. mediátor)</li>
+            <li>poradenství při vzniku sporné skutečnosti, či ještě před jejím vznikem</li>
+            <li>zhodnocení rizik při vzniku sporu spolu s doporučením vhodného postupu</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Správa pohledávek<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <p>Celá paleta služeb spojených s vymáháním pohledávek – od předsoudní výzvy až po exekuční řízení či přihlašování pohledávek do insolvenčního řízení.</p>
+          <ul>
+            <li><strong>Předsoudní vymáhání</strong> – sepis a zaslání výzvy, jednání s dlužníkem, splátkové kalendáře a dozor nad jejich plněním, uznání závazku, zajištění směnkami, smlouvy o postoupení pohledávky</li>
+            <li><strong>Soudní vymáhání</strong> – sepis a podání žaloby nejvýhodnější cestou, zastupování v soudním řízení</li>
+            <li><strong>Exekuční vymáhání</strong> – sepis a podání exekučního návrhu, přihlašování pohledávky do jiných exekučních řízení</li>
+            <li><strong>Přihlášení pohledávky do insolvenčního řízení</strong></li>
+          </ul>
+          <p class="pzn">Inkasní agentury mají stejná oprávnění jako kterákoli jiná soukromá osoba a předáním věci agentuře se nestavějí promlčecí lhůty – to dokáže pouze podání žaloby.</p>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Smluvní (závazkové) právo<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <p>Vypracuji samostatné smlouvy pro jednotlivý případ, vzorové smlouvy pro opakované použití, rámcové smlouvy včetně formulářů i obchodní podmínky.</p>
+          <ul>
+            <li>konzultace předcházející uzavření smlouvy – vaše představa se stává základem smluvního návrhu</li>
+            <li>vypracování návrhu smlouvy včetně konzultace a podrobného vysvětlení jednotlivých bodů</li>
+            <li>jednání s protistranou o znění akceptovatelném pro obě strany</li>
+            <li>následné poradenství ohledně reálného chování stran prizmatem uzavřené smlouvy</li>
+          </ul>
+          <p class="pzn">Na obsah smlouvy i její platnost má vliv postavení stran – co mohou sjednat podnikatelé mezi sebou, nemůže být obsahem spotřebitelské smlouvy.</p>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Nemovitostní právo<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <p>Služby pro smluvní strany i třetí osoby (typicky realitní kanceláře), pro které vypracuji smlouvy na míru.</p>
+          <ul>
+            <li><strong>Prodej nemovitostí</strong> – kupní/budoucí smlouva, advokátní úschova (peníze jsou do převodu vlastnického práva deponovány na zvláštním účtu)</li>
+            <li><strong>Pronájem</strong> – nájemní či podnájemní smlouva</li>
+            <li><strong>Výstavba</strong> – smlouva o dílo, smlouva o vypracování projektové dokumentace</li>
+            <li><strong>Věcná břemena</strong> – zřízení/zrušení, posouzení otázky vydržení</li>
+            <li><strong>Zástavní smlouvy</strong></li>
+          </ul>
+          <p>Všechny uvedené služby nabízím i ve vztahu k družstevním bytům.</p>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Společenstevní (korporátní) právo<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <p>Zakládání a vznik obchodních společností i jejich následné formální fungování.</p>
+          <ul>
+            <li>poradenství při zakládání obchodní společnosti (výběr formy, seznámení se strukturou)</li>
+            <li>sepis listin nezbytných pro řádné založení a vznik společnosti (ve spolupráci s notářem specializujícím se na korporátní právo)</li>
+            <li>příprava valných hromad spolu se sepisem nezbytných listin</li>
+            <li>sepis a podání návrhů na zápis změn do obchodního rejstříku</li>
+            <li>řešení sporů mezi společníky, případně mezi společníky a společností či jejími orgány</li>
+          </ul>
+          <p class="pzn">Obchodní společnosti se liší mírou ručení společníků za závazky i mírou zdanění zisků při jejich vyplacení. Založit lze i společnosti s vnitřní strukturou dle práva Evropské unie.</p>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Rodinné právo<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <ul>
+            <li><strong>Péče o nezletilé děti</strong> – svěření dítěte do péče včetně zastupování v řízení, návrh na změnu svěření</li>
+            <li><strong>Rozvodové řízení</strong> – zhodnocení situace, volba vhodného „druhu" rozvodu, zastupování v řízení</li>
+            <li><strong>Určení styku</strong> rodičů či jiných rodinných příslušníků s dětmi – sepis návrhu a zastupování</li>
+            <li><strong>Výživné</strong> – určení výše, případná exekuce; výživné mezi rodiči a dětmi, mezi manželi (i rozvedenými) i v širší rodině</li>
+          </ul>
+          <p class="pzn">Jde vždy o citlivé otázky – pokud vztahy nejsou přespříliš vyhrocené, snažím se věc řešit především dohodou stran, což je v nejlepším zájmu jich i jejich dětí.</p>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Pracovní právo<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <p>Vztahy vzniklé ze závislé činnosti – kterou je třeba odlišit od obchodních smluv zastírajících závislý charakter vztahu (tzv. švarcsystém, přísně postihovaný veřejnými orgány).</p>
+          <ul>
+            <li><strong>Pracovní poměr</strong> – sepis pracovní smlouvy a jejích změn, úprava vztahů na míru v mantinelech pracovního práva, ukončení poměru (dohodou, výpovědí, ve zkušební době, okamžité zrušení)</li>
+            <li><strong>Dohody mimo pracovní poměr</strong> – posouzení vhodnosti, sepis, změny i ukončení</li>
+            <li><strong>Agenturní zaměstnávání</strong> – smlouvy pro přidělení zaměstnance agentury u uživatele, posouzení jiných možností „půjčování" zaměstnanců</li>
+            <li><strong>Náhrada škody</strong> způsobená zaměstnancem i zaměstnavatelem</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Trestní právo<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <p>Obhajoba v trestním řízení fyzických i právnických osob (které nabyly trestněprávní subjektivitu), včetně obhajoby tzv. ex offo.</p>
+          <p>Nabízím rovněž zastupování poškozeného v trestním řízení, včetně využívání práv poškozených vyplývajících ze zvláštních zákonů.</p>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Přestupkové právo / správní delikty<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <p>Zastupování osob v přestupkovém řízení i zastupování podnikatelů ve správním řízení, jehož předmětem je posuzování správních deliktů.</p>
+          <p class="pzn">Ačkoli je správní řízení vnímáno jako méně represivní, ukládané sankce mohou přesahovat i řády milionů korun a svým dopadem se podobají sankcím trestněprávním – což se odráží i v judikatuře Evropského soudu pro lidská práva ve Štrasburku.</p>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Insolvenční právo<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <ul>
+            <li><strong>Řešení úpadku / hrozícího úpadku</strong> – sepis insolvenčního návrhu pro podnikatele, právnické osoby i fyzické osoby, spolu s navržením způsobu řešení (konkurz / reorganizace / oddlužení)</li>
+            <li><strong>Přihlášení pohledávek do insolvenčního řízení</strong></li>
+          </ul>
+          <p class="pzn">Pro řešení úpadku oddlužením je nezbytné splatit z majetku nebo v měsíčních splátkách za 5 let alespoň 30 % dlužné částky. Pohledávky je nutné přihlásit ve lhůtě určené soudem (30 až 60 dní), jinak je již nelze uplatnit.</p>
+        </div>
+      </details>
+
+      <details class="svc">
+        <summary><span class="svc-ico">§</span>Mezinárodní právo soukromé<svg class="svc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+        <div class="svc-body">
+          <p>Vztahy dotýkající se několika právních řádů – smlouva uzavřená v zahraničí, koupě věci v zahraničí, autonehoda, výkon závislé práce, manželství či rodinné vztahy s partnerem v zahraničí aj.</p>
+          <ul>
+            <li>určení rozhodného práva, kterým se daný vztah bude řídit</li>
+            <li>určení autoritativního orgánu (např. soudu), který může o věci pravomocně rozhodovat</li>
+            <li>pomoc při soudním výkonu cizích rozhodnutí v ČR i rozhodnutí ČR uznatelných v zahraničí</li>
+            <li>předcházení uvedeným problémům – adaptace smluv, které předmětné otázky upraví předem</li>
+            <li>aplikace Vídeňské úmluvy o mezinárodní kupní smlouvě na smlouvy s mezinárodním prvkem</li>
+          </ul>
+          <p class="pzn">Kancelář neposkytuje poradenství dle zahraničního právního řádu – určí však rozhodné právo a příslušný orgán a v případě potřeby pomůže kontaktovat zahraniční advokátní kancelář.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- Ceník -->
+<section id="cenik">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Ceník služeb</span>
+      <h2>Tři způsoby určení odměny</h2>
+      <p>Odměna za poskytování právních služeb vychází z vyhlášky č. 177/1996 Sb. (advokátní tarif), která umožňuje její stanovení smluvně i mimosmluvně.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Úkonová odměna</h3>
+        <p>Odměna je určena počtem úkonů právní služby učiněných v konkrétní věci. Fixní částka za jeden úkon je dle povahy věci stanovena přímo advokátním tarifem, nebo může být určena dohodou stran.</p>
+      </div>
+      <div class="price-card">
+        <h3>Časová odměna</h3>
+        <p>Odměna je určena počtem hodin práce na věci. Hodinová sazba se dle povahy věci účtuje za každou započatou půlhodinu poskytování právních služeb.</p>
+      </div>
+      <div class="price-card">
+        <h3>Paušální odměna</h3>
+        <p>Pevná částka za kompletní vyřízení věci, dohodnutá při převzetí zastoupení – vhodná tam, kde lze předem určit rozsah činnosti (např. založení společnosti). Lze sjednat i za časovou jednotku (typicky měsíc) – pak funguje v podstatě jako pojištění právních služeb.</p>
+      </div>
+    </div>
+    <div class="price-note">
+      <p style="margin-bottom:10px"><strong>Odměna zohledňuje i vaši situaci.</strong> Při sjednávání výše odměny kancelář dbá na to, aby vedle časové a obsahové náročnosti problému zohledňovala i (finanční) situaci klienta. Při převzetí věci jsou klienti vždy informováni o předpokládaném rozsahu práce, celkových nákladech i hotových výdajích.</p>
+      <p>K dnešnímu dni neevidujeme žádný spor mezi kanceláří a klientem ohledně výše odměny. Mimosoudním řešením spotřebitelských sporů mezi advokátem a spotřebitelem je pověřena Česká advokátní komora – <a href="http://www.cak.cz" target="_blank" rel="noopener">www.cak.cz</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- O mně / Pro klienty -->
+<section id="o-mne">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">O mně</span>
+      <h2>Vzdělání a praxe</h2>
+    </div>
+    <div class="about-grid">
+      <ul class="timeline">
+        <li>
+          <span class="when">2013</span>
+          <h4>JUDr. – rigorózní zkouška</h4>
+          <p>Právo a právní věda, Masarykova univerzita, Právnická fakulta</p>
+        </li>
+        <li>
+          <span class="when">2010 – 2013</span>
+          <h4>Advokátní koncipient</h4>
+          <p>JUDr. Roman Nováček, advokát, Ostrava – podání na soudy, účast při soudních jednáních a vyšetřovacích úkonech, sepis a komentování smluv, právní analýzy</p>
+        </li>
+        <li>
+          <span class="when">2005 – 2010</span>
+          <h4>Mgr. – magisterské studium</h4>
+          <p>Právo a právní věda, Masarykova univerzita, Právnická fakulta; souběžně praktikant v advokátní kanceláři (2008–2010) a dobrovolník v právní poradně Ekologického právního servisu Brno (2008–2009)</p>
+        </li>
+      </ul>
+      <aside class="client-box">
+        <h3>Před první schůzkou</h3>
+        <p>Abych vám mohl poskytnout nejlepší možné služby, je nezbytné plné informování o všech skutečnostech – i ty, které se vám nemusí zdát podstatné, se mohou ukázat jako rozhodné.</p>
+        <ul>
+          <li>Přijďte s jasnou představou, <strong>čeho chcete dosáhnout</strong> – rámcová představa postupu se může v průběhu měnit.</li>
+          <li>Přineste na první schůzku <strong>všechny nezbytné listiny a materiály</strong> – šetří to váš čas i finance.</li>
+        </ul>
+        <p>Samozřejmostí je profesionalita, maximální vstřícnost a důvěrnost poskytnutých informací.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Kontakt -->
+<section id="kontakt">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Kde mě najdete</h2>
+    </div>
+    <div class="contact-grid">
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Telefon</span>
+          <span class="contact-value"><a class="big" href="tel:+420603700335">603 700 335</a></span>
+        </li>
+        <li>
+          <span class="contact-label">E‑mail</span>
+          <span class="contact-value"><a href="mailto:handlir@pravnikostrava.cz">handlir@pravnikostrava.cz</a><br><a href="mailto:851013@seznam.cz">851013@seznam.cz</a></span>
+        </li>
+        <li>
+          <span class="contact-label">Adresa</span>
+          <span class="contact-value">Sokolská třída 451/11<br>702 00 Ostrava</span>
+        </li>
+        <li>
+          <span class="contact-label">IČ</span>
+          <span class="contact-value">02278511</span>
+        </li>
+        <li>
+          <span class="contact-label">Evidence</span>
+          <span class="contact-value">Česká advokátní komora, ev. č. 15277</span>
+        </li>
+      </ul>
+      <div class="map-card">
+        <h3>Jak se k nám dostanete</h3>
+        <p>Kancelář se nachází ve čtvrtém patře budovy, kousek od trolejbusové zastávky Most M. Sýkory (ve směru od zastávky Nová radnice).</p>
+        <iframe class="map-frame" src="https://frame.mapy.cz/s/getomepeku" title="Mapa – Sokolská třída 451/11, Ostrava" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Patička -->
+<footer>
+  <div class="footer-inner">
+    <span>© Advokátní kancelář JUDr. Jan Handlíř 2014–2026</span>
+    <span><a href="http://www.jerrylabs.cz" rel="noopener">vyrobeno v JerryLabs</a></span>
+  </div>
+</footer>
+
+<script>
+function toggleNav(){
+  var nav=document.getElementById('nav');
+  var btn=nav.querySelector('.nav-toggle');
+  var open=nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+}
+// zavření mobilního menu po kliknutí na odkaz
+document.querySelectorAll('.nav-links a').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.getElementById('nav').classList.remove('open');
+    document.querySelector('.nav-toggle').setAttribute('aria-expanded','false');
+  });
+});
+</script>
+
+</body>
+</html>
